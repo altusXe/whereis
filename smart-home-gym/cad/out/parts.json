@@ -1,0 +1,1135 @@
+{
+ "summary": {
+  "envelope_mm": {
+   "x": [
+    -755,
+    755
+   ],
+   "y": [
+    -480,
+    1525
+   ],
+   "z": [
+    0,
+    2234
+   ],
+   "W": 1510,
+   "D": 2005,
+   "H": 2234
+  },
+  "rope_length_routed_mm": {
+   "L": 3466,
+   "R": 4116
+  },
+  "upright_holes_total": 264,
+  "mass_by_group_kg": {
+   "frame": 114.6,
+   "accessory": 3.6,
+   "platform": 37.2,
+   "rubber": 36.7,
+   "electronics": 21.4,
+   "sheave": 1.2,
+   "carriage": 13.2,
+   "safety": 0.5,
+   "cable": 0.2,
+   "pod": 41.4,
+   "spool": 4.8,
+   "motor": 10.6
+  },
+  "total_modelled_mass_kg": 286.0
+ },
+ "parts": [
+  {
+   "name": "upright_front_L",
+   "group": "frame",
+   "material": "steel",
+   "volume_mm3": 1487921,
+   "mass_kg": 11.68,
+   "bbox_mm": [
+    50.8,
+    76.2,
+    2083.2
+   ]
+  },
+  {
+   "name": "upright_rear_L",
+   "group": "frame",
+   "material": "steel",
+   "volume_mm3": 1487921,
+   "mass_kg": 11.68,
+   "bbox_mm": [
+    50.8,
+    76.2,
+    2083.2
+   ]
+  },
+  {
+   "name": "upright_front_R",
+   "group": "frame",
+   "material": "steel",
+   "volume_mm3": 1487921,
+   "mass_kg": 11.68,
+   "bbox_mm": [
+    50.8,
+    76.2,
+    2083.2
+   ]
+  },
+  {
+   "name": "upright_rear_R",
+   "group": "frame",
+   "material": "steel",
+   "volume_mm3": 1487921,
+   "mass_kg": 11.68,
+   "bbox_mm": [
+    50.8,
+    76.2,
+    2083.2
+   ]
+  },
+  {
+   "name": "base_side_rail_L",
+   "group": "frame",
+   "material": "steel",
+   "volume_mm3": 899738,
+   "mass_kg": 7.063,
+   "bbox_mm": [
+    76.2,
+    1220.0,
+    50.8
+   ]
+  },
+  {
+   "name": "pod_rail_ext_L",
+   "group": "frame",
+   "material": "steel",
+   "volume_mm3": 221247,
+   "mass_kg": 1.737,
+   "bbox_mm": [
+    76.2,
+    300.0,
+    50.8
+   ]
+  },
+  {
+   "name": "base_side_rail_R",
+   "group": "frame",
+   "material": "steel",
+   "volume_mm3": 899738,
+   "mass_kg": 7.063,
+   "bbox_mm": [
+    76.2,
+    1220.0,
+    50.8
+   ]
+  },
+  {
+   "name": "pod_rail_ext_R",
+   "group": "frame",
+   "material": "steel",
+   "volume_mm3": 221247,
+   "mass_kg": 1.737,
+   "bbox_mm": [
+    76.2,
+    300.0,
+    50.8
+   ]
+  },
+  {
+   "name": "base_rear_cross",
+   "group": "frame",
+   "material": "steel",
+   "volume_mm3": 806077,
+   "mass_kg": 6.328,
+   "bbox_mm": [
+    1093.0,
+    76.2,
+    50.8
+   ]
+  },
+  {
+   "name": "top_cross_front",
+   "group": "frame",
+   "material": "steel",
+   "volume_mm3": 824809,
+   "mass_kg": 6.475,
+   "bbox_mm": [
+    1118.4,
+    50.8,
+    76.2
+   ]
+  },
+  {
+   "name": "top_cross_rear",
+   "group": "frame",
+   "material": "steel",
+   "volume_mm3": 824809,
+   "mass_kg": 6.475,
+   "bbox_mm": [
+    1118.4,
+    50.8,
+    76.2
+   ]
+  },
+  {
+   "name": "top_side_rail_L",
+   "group": "frame",
+   "material": "steel",
+   "volume_mm3": 787344,
+   "mass_kg": 6.181,
+   "bbox_mm": [
+    50.8,
+    1067.6,
+    76.2
+   ]
+  },
+  {
+   "name": "top_side_rail_R",
+   "group": "frame",
+   "material": "steel",
+   "volume_mm3": 787344,
+   "mass_kg": 6.181,
+   "bbox_mm": [
+    50.8,
+    1067.6,
+    76.2
+   ]
+  },
+  {
+   "name": "pullup_bar",
+   "group": "frame",
+   "material": "steel",
+   "volume_mm3": 618183,
+   "mass_kg": 4.853,
+   "bbox_mm": [
+    1220.0,
+    31.8,
+    31.8
+   ]
+  },
+  {
+   "name": "pullup_tab_0",
+   "group": "frame",
+   "material": "steel",
+   "volume_mm3": 30212,
+   "mass_kg": 0.237,
+   "bbox_mm": [
+    8.0,
+    65.0,
+    58.1
+   ]
+  },
+  {
+   "name": "pullup_tab_1",
+   "group": "frame",
+   "material": "steel",
+   "volume_mm3": 30212,
+   "mass_kg": 0.237,
+   "bbox_mm": [
+    8.0,
+    65.0,
+    58.1
+   ]
+  },
+  {
+   "name": "pullup_tab_2",
+   "group": "frame",
+   "material": "steel",
+   "volume_mm3": 30212,
+   "mass_kg": 0.237,
+   "bbox_mm": [
+    8.0,
+    65.0,
+    58.1
+   ]
+  },
+  {
+   "name": "j_cup_L",
+   "group": "frame",
+   "material": "steel",
+   "volume_mm3": 288000,
+   "mass_kg": 2.261,
+   "bbox_mm": [
+    60.0,
+    70.0,
+    120.0
+   ]
+  },
+  {
+   "name": "safety_strap_L",
+   "group": "accessory",
+   "material": "polymer",
+   "volume_mm3": 320280,
+   "mass_kg": 0.384,
+   "bbox_mm": [
+    6.0,
+    1067.6,
+    50.0
+   ]
+  },
+  {
+   "name": "j_cup_R",
+   "group": "frame",
+   "material": "steel",
+   "volume_mm3": 288000,
+   "mass_kg": 2.261,
+   "bbox_mm": [
+    60.0,
+    70.0,
+    120.0
+   ]
+  },
+  {
+   "name": "safety_strap_R",
+   "group": "accessory",
+   "material": "polymer",
+   "volume_mm3": 320280,
+   "mass_kg": 0.384,
+   "bbox_mm": [
+    6.0,
+    1067.6,
+    50.0
+   ]
+  },
+  {
+   "name": "platform_base_deck",
+   "group": "platform",
+   "material": "plywood",
+   "volume_mm3": 22503121,
+   "mass_kg": 13.502,
+   "bbox_mm": [
+    1093.0,
+    1143.8,
+    18.0
+   ]
+  },
+  {
+   "name": "platform_top_deck",
+   "group": "platform",
+   "material": "plywood",
+   "volume_mm3": 18418581,
+   "mass_kg": 11.051,
+   "bbox_mm": [
+    1083.0,
+    1133.8,
+    15.0
+   ]
+  },
+  {
+   "name": "platform_rubber",
+   "group": "rubber",
+   "material": "rubber",
+   "volume_mm3": 21856716,
+   "mass_kg": 26.228,
+   "bbox_mm": [
+    1083.0,
+    1133.8,
+    17.8
+   ]
+  },
+  {
+   "name": "platform_apron",
+   "group": "platform",
+   "material": "plywood",
+   "volume_mm3": 20964480,
+   "mass_kg": 12.579,
+   "bbox_mm": [
+    1220.0,
+    480.0,
+    35.8
+   ]
+  },
+  {
+   "name": "platform_apron_rubber",
+   "group": "rubber",
+   "material": "rubber",
+   "volume_mm3": 8784000,
+   "mass_kg": 10.541,
+   "bbox_mm": [
+    1220.0,
+    480.0,
+    15.0
+   ]
+  },
+  {
+   "name": "platform_loadcell_0",
+   "group": "electronics",
+   "material": "steel",
+   "volume_mm3": 2312,
+   "mass_kg": 0.018,
+   "bbox_mm": [
+    34.0,
+    34.0,
+    2.0
+   ]
+  },
+  {
+   "name": "platform_loadcell_1",
+   "group": "electronics",
+   "material": "steel",
+   "volume_mm3": 2312,
+   "mass_kg": 0.018,
+   "bbox_mm": [
+    34.0,
+    34.0,
+    2.0
+   ]
+  },
+  {
+   "name": "platform_loadcell_2",
+   "group": "electronics",
+   "material": "steel",
+   "volume_mm3": 2312,
+   "mass_kg": 0.018,
+   "bbox_mm": [
+    34.0,
+    34.0,
+    2.0
+   ]
+  },
+  {
+   "name": "platform_loadcell_3",
+   "group": "electronics",
+   "material": "steel",
+   "volume_mm3": 2312,
+   "mass_kg": 0.018,
+   "bbox_mm": [
+    34.0,
+    34.0,
+    2.0
+   ]
+  },
+  {
+   "name": "head_cap_L",
+   "group": "frame",
+   "material": "steel",
+   "volume_mm3": 23226,
+   "mass_kg": 0.182,
+   "bbox_mm": [
+    50.8,
+    76.2,
+    6.0
+   ]
+  },
+  {
+   "name": "head_bracket_L",
+   "group": "frame",
+   "material": "steel",
+   "volume_mm3": 283800,
+   "mass_kg": 2.228,
+   "bbox_mm": [
+    6.0,
+    215.0,
+    220.0
+   ]
+  },
+  {
+   "name": "head_sheave_rear_L",
+   "group": "sheave",
+   "material": "nylon",
+   "volume_mm3": 128289,
+   "mass_kg": 0.148,
+   "bbox_mm": [
+    22.0,
+    90.0,
+    90.0
+   ]
+  },
+  {
+   "name": "head_sheave_front_L",
+   "group": "sheave",
+   "material": "nylon",
+   "volume_mm3": 128289,
+   "mass_kg": 0.148,
+   "bbox_mm": [
+    22.0,
+    90.0,
+    90.0
+   ]
+  },
+  {
+   "name": "carriage_sleeve_L",
+   "group": "carriage",
+   "material": "steel",
+   "volume_mm3": 282600,
+   "mass_kg": 2.218,
+   "bbox_mm": [
+    68.8,
+    94.2,
+    300.0
+   ]
+  },
+  {
+   "name": "carriage_pads_L",
+   "group": "accessory",
+   "material": "uhmwpe",
+   "volume_mm3": 66720,
+   "mass_kg": 0.065,
+   "bbox_mm": [
+    62.8,
+    88.2,
+    40.0
+   ]
+  },
+  {
+   "name": "carriage_arm_L",
+   "group": "carriage",
+   "material": "steel",
+   "volume_mm3": 564619,
+   "mass_kg": 4.432,
+   "bbox_mm": [
+    60.4,
+    77.9,
+    120.0
+   ]
+  },
+  {
+   "name": "carriage_guide_sheave_L",
+   "group": "sheave",
+   "material": "nylon",
+   "volume_mm3": 128289,
+   "mass_kg": 0.148,
+   "bbox_mm": [
+    22.0,
+    90.0,
+    90.0
+   ]
+  },
+  {
+   "name": "carriage_swivel_L",
+   "group": "sheave",
+   "material": "aluminium",
+   "volume_mm3": 113097,
+   "mass_kg": 0.305,
+   "bbox_mm": [
+    60.0,
+    60.0,
+    40.0
+   ]
+  },
+  {
+   "name": "pop_pin_L",
+   "group": "safety",
+   "material": "steel",
+   "volume_mm3": 14074,
+   "mass_kg": 0.11,
+   "bbox_mm": [
+    16.0,
+    70.0,
+    16.0
+   ]
+  },
+  {
+   "name": "handle_L",
+   "group": "accessory",
+   "material": "steel",
+   "volume_mm3": 119021,
+   "mass_kg": 0.934,
+   "bbox_mm": [
+    150.0,
+    56.0,
+    32.0
+   ]
+  },
+  {
+   "name": "bumper_ball_L",
+   "group": "safety",
+   "material": "rubber",
+   "volume_mm3": 113097,
+   "mass_kg": 0.136,
+   "bbox_mm": [
+    60.0,
+    40.0,
+    60.0
+   ]
+  },
+  {
+   "name": "rope_L",
+   "group": "cable",
+   "material": "uhmwpe",
+   "volume_mm3": 64363,
+   "mass_kg": 0.062,
+   "bbox_mm": [
+    5.0,
+    567.5,
+    2036.5
+   ]
+  },
+  {
+   "name": "rope_guard_tube_L",
+   "group": "pod",
+   "material": "polymer",
+   "volume_mm3": 276900,
+   "mass_kg": 0.332,
+   "bbox_mm": [
+    32.0,
+    32.0,
+    1469.0
+   ]
+  },
+  {
+   "name": "pod_base_L",
+   "group": "pod",
+   "material": "steel",
+   "volume_mm3": 374400,
+   "mass_kg": 2.939,
+   "bbox_mm": [
+    240.0,
+    260.0,
+    6.0
+   ]
+  },
+  {
+   "name": "pod_cheek_in_L",
+   "group": "pod",
+   "material": "steel",
+   "volume_mm3": 519024,
+   "mass_kg": 4.074,
+   "bbox_mm": [
+    6.0,
+    220.0,
+    393.2
+   ]
+  },
+  {
+   "name": "pod_cheek_out_L",
+   "group": "pod",
+   "material": "steel",
+   "volume_mm3": 519024,
+   "mass_kg": 4.074,
+   "bbox_mm": [
+    6.0,
+    220.0,
+    393.2
+   ]
+  },
+  {
+   "name": "spool_L",
+   "group": "spool",
+   "material": "aluminium",
+   "volume_mm3": 899953,
+   "mass_kg": 2.43,
+   "bbox_mm": [
+    168.0,
+    104.0,
+    104.0
+   ]
+  },
+  {
+   "name": "spool_shaft_L",
+   "group": "pod",
+   "material": "steel",
+   "volume_mm3": 132536,
+   "mass_kg": 1.04,
+   "bbox_mm": [
+    270.0,
+    25.0,
+    25.0
+   ]
+  },
+  {
+   "name": "pulley_110T_L",
+   "group": "pod",
+   "material": "aluminium",
+   "volume_mm3": 2341697,
+   "mass_kg": 6.323,
+   "bbox_mm": [
+    38.0,
+    280.1,
+    280.1
+   ]
+  },
+  {
+   "name": "pulley_22T_L",
+   "group": "pod",
+   "material": "aluminium",
+   "volume_mm3": 93661,
+   "mass_kg": 0.253,
+   "bbox_mm": [
+    38.0,
+    56.0,
+    56.0
+   ]
+  },
+  {
+   "name": "servo_motor_L",
+   "group": "motor",
+   "material": "motor",
+   "volume_mm3": 1216000,
+   "mass_kg": 5.107,
+   "bbox_mm": [
+    190.0,
+    80.0,
+    80.0
+   ]
+  },
+  {
+   "name": "belt_L",
+   "group": "motor",
+   "material": "polymer",
+   "volume_mm3": 196984,
+   "mass_kg": 0.236,
+   "bbox_mm": [
+    30.0,
+    286.1,
+    369.1
+   ]
+  },
+  {
+   "name": "bearing_ucf205_in_L",
+   "group": "pod",
+   "material": "steel",
+   "volume_mm3": 100727,
+   "mass_kg": 0.791,
+   "bbox_mm": [
+    30.0,
+    70.0,
+    70.0
+   ]
+  },
+  {
+   "name": "bearing_ucf205_out_L",
+   "group": "pod",
+   "material": "steel",
+   "volume_mm3": 100727,
+   "mass_kg": 0.791,
+   "bbox_mm": [
+    30.0,
+    70.0,
+    70.0
+   ]
+  },
+  {
+   "name": "spool_pressure_roller_L",
+   "group": "pod",
+   "material": "uhmwpe",
+   "volume_mm3": 101788,
+   "mass_kg": 0.099,
+   "bbox_mm": [
+    144.0,
+    30.0,
+    30.0
+   ]
+  },
+  {
+   "name": "spool_encoder_L",
+   "group": "electronics",
+   "material": "electronics",
+   "volume_mm3": 27200,
+   "mass_kg": 0.027,
+   "bbox_mm": [
+    17.0,
+    40.0,
+    40.0
+   ]
+  },
+  {
+   "name": "rope_loadcell_L",
+   "group": "electronics",
+   "material": "steel",
+   "volume_mm3": 140000,
+   "mass_kg": 1.099,
+   "bbox_mm": [
+    50.0,
+    40.0,
+    70.0
+   ]
+  },
+  {
+   "name": "head_cap_R",
+   "group": "frame",
+   "material": "steel",
+   "volume_mm3": 23226,
+   "mass_kg": 0.182,
+   "bbox_mm": [
+    50.8,
+    76.2,
+    6.0
+   ]
+  },
+  {
+   "name": "head_bracket_R",
+   "group": "frame",
+   "material": "steel",
+   "volume_mm3": 283800,
+   "mass_kg": 2.228,
+   "bbox_mm": [
+    6.0,
+    215.0,
+    220.0
+   ]
+  },
+  {
+   "name": "head_sheave_rear_R",
+   "group": "sheave",
+   "material": "nylon",
+   "volume_mm3": 128289,
+   "mass_kg": 0.148,
+   "bbox_mm": [
+    22.0,
+    90.0,
+    90.0
+   ]
+  },
+  {
+   "name": "head_sheave_front_R",
+   "group": "sheave",
+   "material": "nylon",
+   "volume_mm3": 128289,
+   "mass_kg": 0.148,
+   "bbox_mm": [
+    22.0,
+    90.0,
+    90.0
+   ]
+  },
+  {
+   "name": "carriage_sleeve_R",
+   "group": "carriage",
+   "material": "steel",
+   "volume_mm3": 282600,
+   "mass_kg": 2.218,
+   "bbox_mm": [
+    68.8,
+    94.2,
+    300.0
+   ]
+  },
+  {
+   "name": "carriage_pads_R",
+   "group": "accessory",
+   "material": "uhmwpe",
+   "volume_mm3": 66720,
+   "mass_kg": 0.065,
+   "bbox_mm": [
+    62.8,
+    88.2,
+    40.0
+   ]
+  },
+  {
+   "name": "carriage_arm_R",
+   "group": "carriage",
+   "material": "steel",
+   "volume_mm3": 564619,
+   "mass_kg": 4.432,
+   "bbox_mm": [
+    60.4,
+    77.9,
+    120.0
+   ]
+  },
+  {
+   "name": "carriage_guide_sheave_R",
+   "group": "sheave",
+   "material": "nylon",
+   "volume_mm3": 128289,
+   "mass_kg": 0.148,
+   "bbox_mm": [
+    22.0,
+    90.0,
+    90.0
+   ]
+  },
+  {
+   "name": "carriage_swivel_R",
+   "group": "sheave",
+   "material": "aluminium",
+   "volume_mm3": 113097,
+   "mass_kg": 0.305,
+   "bbox_mm": [
+    60.0,
+    60.0,
+    40.0
+   ]
+  },
+  {
+   "name": "pop_pin_R",
+   "group": "safety",
+   "material": "steel",
+   "volume_mm3": 14074,
+   "mass_kg": 0.11,
+   "bbox_mm": [
+    16.0,
+    70.0,
+    16.0
+   ]
+  },
+  {
+   "name": "handle_R",
+   "group": "accessory",
+   "material": "steel",
+   "volume_mm3": 119021,
+   "mass_kg": 0.934,
+   "bbox_mm": [
+    150.0,
+    56.0,
+    32.0
+   ]
+  },
+  {
+   "name": "bumper_ball_R",
+   "group": "safety",
+   "material": "rubber",
+   "volume_mm3": 113097,
+   "mass_kg": 0.136,
+   "bbox_mm": [
+    60.0,
+    40.0,
+    60.0
+   ]
+  },
+  {
+   "name": "rope_R",
+   "group": "cable",
+   "material": "uhmwpe",
+   "volume_mm3": 77126,
+   "mass_kg": 0.075,
+   "bbox_mm": [
+    5.0,
+    567.5,
+    2036.5
+   ]
+  },
+  {
+   "name": "rope_guard_tube_R",
+   "group": "pod",
+   "material": "polymer",
+   "volume_mm3": 276900,
+   "mass_kg": 0.332,
+   "bbox_mm": [
+    32.0,
+    32.0,
+    1469.0
+   ]
+  },
+  {
+   "name": "pod_base_R",
+   "group": "pod",
+   "material": "steel",
+   "volume_mm3": 374400,
+   "mass_kg": 2.939,
+   "bbox_mm": [
+    240.0,
+    260.0,
+    6.0
+   ]
+  },
+  {
+   "name": "pod_cheek_in_R",
+   "group": "pod",
+   "material": "steel",
+   "volume_mm3": 519024,
+   "mass_kg": 4.074,
+   "bbox_mm": [
+    6.0,
+    220.0,
+    393.2
+   ]
+  },
+  {
+   "name": "pod_cheek_out_R",
+   "group": "pod",
+   "material": "steel",
+   "volume_mm3": 519024,
+   "mass_kg": 4.074,
+   "bbox_mm": [
+    6.0,
+    220.0,
+    393.2
+   ]
+  },
+  {
+   "name": "spool_R",
+   "group": "spool",
+   "material": "aluminium",
+   "volume_mm3": 899953,
+   "mass_kg": 2.43,
+   "bbox_mm": [
+    168.0,
+    104.0,
+    104.0
+   ]
+  },
+  {
+   "name": "spool_shaft_R",
+   "group": "pod",
+   "material": "steel",
+   "volume_mm3": 132536,
+   "mass_kg": 1.04,
+   "bbox_mm": [
+    270.0,
+    25.0,
+    25.0
+   ]
+  },
+  {
+   "name": "pulley_110T_R",
+   "group": "pod",
+   "material": "aluminium",
+   "volume_mm3": 2341697,
+   "mass_kg": 6.323,
+   "bbox_mm": [
+    38.0,
+    280.1,
+    280.1
+   ]
+  },
+  {
+   "name": "pulley_22T_R",
+   "group": "pod",
+   "material": "aluminium",
+   "volume_mm3": 93661,
+   "mass_kg": 0.253,
+   "bbox_mm": [
+    38.0,
+    56.0,
+    56.0
+   ]
+  },
+  {
+   "name": "servo_motor_R",
+   "group": "motor",
+   "material": "motor",
+   "volume_mm3": 1216000,
+   "mass_kg": 5.107,
+   "bbox_mm": [
+    190.0,
+    80.0,
+    80.0
+   ]
+  },
+  {
+   "name": "belt_R",
+   "group": "motor",
+   "material": "polymer",
+   "volume_mm3": 196984,
+   "mass_kg": 0.236,
+   "bbox_mm": [
+    30.0,
+    286.1,
+    369.1
+   ]
+  },
+  {
+   "name": "bearing_ucf205_in_R",
+   "group": "pod",
+   "material": "steel",
+   "volume_mm3": 100727,
+   "mass_kg": 0.791,
+   "bbox_mm": [
+    30.0,
+    70.0,
+    70.0
+   ]
+  },
+  {
+   "name": "bearing_ucf205_out_R",
+   "group": "pod",
+   "material": "steel",
+   "volume_mm3": 100727,
+   "mass_kg": 0.791,
+   "bbox_mm": [
+    30.0,
+    70.0,
+    70.0
+   ]
+  },
+  {
+   "name": "spool_pressure_roller_R",
+   "group": "pod",
+   "material": "uhmwpe",
+   "volume_mm3": 101788,
+   "mass_kg": 0.099,
+   "bbox_mm": [
+    144.0,
+    30.0,
+    30.0
+   ]
+  },
+  {
+   "name": "spool_encoder_R",
+   "group": "electronics",
+   "material": "electronics",
+   "volume_mm3": 27200,
+   "mass_kg": 0.027,
+   "bbox_mm": [
+    17.0,
+    40.0,
+    40.0
+   ]
+  },
+  {
+   "name": "rope_loadcell_R",
+   "group": "electronics",
+   "material": "steel",
+   "volume_mm3": 140000,
+   "mass_kg": 1.099,
+   "bbox_mm": [
+    50.0,
+    40.0,
+    70.0
+   ]
+  },
+  {
+   "name": "electronics_enclosure",
+   "group": "electronics",
+   "material": "electronics",
+   "volume_mm3": 19200000,
+   "mass_kg": 19.2,
+   "bbox_mm": [
+    400.0,
+    160.0,
+    300.0
+   ]
+  },
+  {
+   "name": "enclosure_rail_lower",
+   "group": "frame",
+   "material": "steel",
+   "volume_mm3": 233840,
+   "mass_kg": 1.836,
+   "bbox_mm": [
+    1169.2,
+    5.0,
+    40.0
+   ]
+  },
+  {
+   "name": "enclosure_rail_upper",
+   "group": "frame",
+   "material": "steel",
+   "volume_mm3": 233840,
+   "mass_kg": 1.836,
+   "bbox_mm": [
+    1169.2,
+    5.0,
+    40.0
+   ]
+  },
+  {
+   "name": "estop_mushroom",
+   "group": "safety",
+   "material": "polymer",
+   "volume_mm3": 62832,
+   "mass_kg": 0.075,
+   "bbox_mm": [
+    50.0,
+    40.0,
+    40.0
+   ]
+  },
+  {
+   "name": "tablet_mount",
+   "group": "accessory",
+   "material": "polymer",
+   "volume_mm3": 648000,
+   "mass_kg": 0.778,
+   "bbox_mm": [
+    15.0,
+    240.0,
+    180.0
+   ]
+  }
+ ]
+}
