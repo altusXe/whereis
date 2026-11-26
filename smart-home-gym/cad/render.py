@@ -27,10 +27,12 @@ COLORS = {"frame": (0.30, 0.31, 0.35), "platform": (0.66, 0.48, 0.30), "rubber":
           "motor": (0.16, 0.24, 0.62), "spool": (0.82, 0.82, 0.86), "sheave": (0.96, 0.96, 0.96),
           "electronics": (0.18, 0.58, 0.32), "safety": (0.92, 0.10, 0.10), "accessory": (0.98, 0.72, 0.10)}
 
-parts = json.load(open(os.path.join(OUT, "parts.json")))["parts"]
+PJ = json.load(open(os.path.join(OUT, "parts.json")))
+parts = PJ["parts"]
+ENV = PJ["summary"]["envelope_mm"]
 
 
-def make_renderer(size=(1400, 1400)):
+def make_renderer(size=(1400, 1400), hide=()):
     ren = vtk.vtkRenderer()
     ren.SetBackground(1, 1, 1)
     win = vtk.vtkRenderWindow()
@@ -39,6 +41,8 @@ def make_renderer(size=(1400, 1400)):
     win.SetSize(*size)
     win.SetMultiSamples(8)
     for p in parts:
+        if any(p["name"].startswith(h) for h in hide):
+            continue
         rd = vtk.vtkSTLReader()
         rd.SetFileName(os.path.join(OUT, "stl", p["name"] + ".stl"))
         nm = vtk.vtkPolyDataNormals()
@@ -54,7 +58,7 @@ def make_renderer(size=(1400, 1400)):
         pr.SetDiffuse(0.75)
         pr.SetSpecular(0.25)
         pr.SetSpecularPower(20)
-        if p["name"].startswith("rope_guard"):
+        if p["name"].startswith(("rope_duct", "pod_cover")):
             pr.SetOpacity(0.35)
         ren.AddActor(a)
     light = vtk.vtkLight()
@@ -89,7 +93,7 @@ def save_png(arr, path, title=None):
 
 
 def perspective(name, pos, focal, title, view_up=(0, 0, 1), angle=30):
-    ren, win = make_renderer()
+    ren, win = make_renderer(hide=HIDE_DETAIL if name.startswith("detail") else ())
     cam = ren.GetActiveCamera()
     cam.SetPosition(*pos)
     cam.SetFocalPoint(*focal)
@@ -102,14 +106,15 @@ def perspective(name, pos, focal, title, view_up=(0, 0, 1), angle=30):
 
 # ---------------------------------------------------------------- perspective views
 cy = (P.POD_Y1 - P.APRON_L) / 2
+HIDE_DETAIL = ("pod_cover",)
 perspective("iso_front", (2600, -3600, 2900), (0, cy, 1000), "FORGE-1 — front-right isometric")
 perspective("iso_rear", (-2600, 4800, 2900), (0, cy, 1000), "FORGE-1 — rear-left isometric (drive pods, rope heads, electronics)")
-perspective("detail_pod", (1900, 2900, 1700), (P.STRAND_X, P.SPOOL_Y, 250),
-            "Detail — right drive pod: 1 kW servo, HTD-8M 5:1, grooved spool, pressure roller", angle=22)
-perspective("detail_head", (1300, 1700, 2700), (P.STRAND_X, P.UY_REAR + 60, 2150),
-            "Detail — right rope head: 2 × Ø90 sheaves, rope load cell", angle=18)
-perspective("detail_carriage", (1500, -300, 900), (P.STRAND_X, P.UY_REAR - 100, P.CARRIAGE_Z["R"] + 150),
-            "Detail — right carriage: sleeve, guide sheave, swivel, pop-pin, bumper", angle=22)
+perspective("detail_pod", (1500, 3300, 1500), (P.STRAND_X - 200, P.SPOOL_Y, P.SPOOL_Z),
+            "Detail — right drive pod: 1.5 kW servo + 5:1 planetary, coupling, grooved spool (cover hidden)", angle=22)
+perspective("detail_head", (1700, 2300, 2700), (P.STRAND_X, P.UY_REAR + 50, P.HEAD_Z),
+            "Detail — right rope head: 2 × Ø90 sheaves in the 40 mm gap, load-cell pivot", angle=16)
+perspective("detail_carriage", (1900, 300, 1100), (P.STRAND_X + 30, P.UY_REAR - 120, P.CARRIAGE_Z["R"] + 200),
+            "Detail — right carriage on cable column: C-sleeve, gap arm, guide sheave, swivel, pop-pin", angle=20)
 
 
 # ---------------------------------------------------------------- dimensioned orthographic views
@@ -160,8 +165,8 @@ def ortho(name, direction, up, center, half_h, dims, title):
 
 
 W2 = P.OUTER_W / 2
-xmax = P.STRAND_X + P.CHEEK_DX + 25
-H_top = P.HEAD_Z + P.SHEAVE_OD / 2
+xmax = ENV["x"][1]
+H_top = ENV["z"][1]
 ortho("ortho_front", (0, -1, 0), (0, 0, 1), (0, 0, 1150), 1350, [
     ((-W2, 0, 0), (W2, 0, 0), (0, 0, -120), f"{P.OUTER_W:.0f} rack outer"),
     ((-xmax, 0, 0), (xmax, 0, 0), (0, 0, -230), f"{2 * xmax:.0f} overall (pods)"),

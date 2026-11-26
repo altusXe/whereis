@@ -1,7 +1,7 @@
 part,stock,length_mm,qty,mass_kg_each,notes
 upright,2x3 11ga A500 tube,2083,4,11.68,"17.5 mm holes @ 50.8 on 2in faces, Z 300.0-1950.0"
 base_side_rail,2x3 11ga A500 tube,1220,2,7.063,lies flat
-pod_rail_ext,2x3 11ga A500 tube,300,2,1.737,bolts to side rail with 6 mm splice plates
+cable_column,2x3 11ga A500 tube,2124,2,11.928,"17.5 mm holes @ 50.8 on 2in faces, Z 350-1950"
 base_rear_cross,2x3 11ga A500 tube,1093,1,6.328,
 top_cross,2x3 11ga A500 tube,1118,2,6.475,front + rear
 top_side_rail,2x3 11ga A500 tube,1068,2,6.181,

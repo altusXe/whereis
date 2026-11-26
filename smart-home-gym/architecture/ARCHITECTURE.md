@@ -1,8 +1,8 @@
 # Smart Home Gym "FORGE-1" — System Architecture
 
-Revision: **v2** — incorporates iteration-1 reviews
-(`reviews/iter1-opus-advisor.md`, `reviews/iter1-calc-check.md`, `reviews/iter1-haiku-traceability.md`).
-Change log at the end (§9). Units SI; g = 9.81 m/s².
+Revision: **v3** — incorporates iteration-1 and iteration-2 reviews (`reviews/iter*-*.md`).
+Change logs at the end (§9 v1→v2, §10 v2→v3). Where §10 conflicts with §1–§8 text, **§10 governs**.
+Units SI; g = 9.81 m/s².
 
 ## 0. Product definition
 
@@ -234,3 +234,75 @@ hardware/misc ≈ 250 → **≈ USD 2,850** (BOM is authoritative).
 - New SR-21 joint stop, SR-22 knee hold-down; SR-11 ramp/bandwidth conflict resolved; SR-13 redefined.
 - UI: dedicated touchscreen → phone/tablet PWA (touchscreen optional).
 - Baseline frame: build → **buy budget rack + kit** (cheapest-but-good); build path kept via CAD.
+
+## 10. Change log v2 → v3 (governing)
+
+Inputs: `reviews/iter2-opus-advisor.md` (N1–N10), `reviews/iter2-calc-check.md` (14 FAIL / 13 FLAG).
+
+### 10.1 Drivetrain (N1 overload, N2 inertia, N4 belt, M-01 copper loss)
+- Motor: **1.5 kW 110 mm-flange AC servo, 5.0 Nm rated / 15 Nm peak, 3000 rpm** (generic "110ST-M05030" class), 220 V drive.
+- Reduction: **5:1 inline helical planetary gearbox, 110 frame** (rated output ≥ 60 Nm, ≤ 15 arcmin, η ≈ 0.95), jaw coupling to a
+  separately-bearinged spool shaft (UCF205 × 2). **Belt + 110T pulley deleted.**
+- Torque: set 785 N → 6.61 Nm = **1.32 × rated** (drive overload curves allow ≥ 150 % for ≥ 60 s); peak concentric 980 N → 8.25 Nm (1.65×);
+  peak eccentric 1200 N → 10.1 Nm (2.0×, short). Continuous: 5 × 4.75 / 0.04 = **594 N**.
+- Firmware thermal model follows the **drive's overload curve** (I²t on drive current) and the motor NTC; eccentric-overload sets are
+  limited by that model (typically ≤ 8 reps at +53 %), UI shows recovery time.
+- Reflected mass at rope: rotor ≈ 1.0 kg·cm² × (5/0.04)² ≈ 1.6 kg + gearbox ≈ 0.3 kg + spool/shaft ≈ 0.9 kg → **≈ 3 kg** (v2 ≈ 22 kg).
+  Inertia budget SR-23: ≤ 6 kg. Handle-stop energy at 1.5 m/s ≈ 3.4 J (≪ 25 J).
+- Speed: 3000 rpm → 2.51 m/s max. Overspeed chain: **speed limit 2.5 m/s → MCU trip 2.7 m/s → drive overspeed 3300 rpm (2.76 m/s)**.
+- Noise risk (planetary at 3000 rpm ≈ 60–68 dBA): enclosure lined with 10 mm foam; fallback = 2-stage belt (documented, not baseline).
+
+### 10.2 Cable column (N5)
+- Each station gets its own **2×3 11-ga cable column**, 2084 mm long, bolted **40 mm outboard** of the rear upright at top (head plate +
+  2 × M16) and bottom (base-rail extension bracket). Nothing is mounted on the column between brackets → carriage travel unobstructed by
+  rack accessories (straps, J-cups stay on the inner faces of the rack).
+- Column: simply supported 2.0 m, 2.4 kN at mid → M = 1.2 kN·m → σ ≈ 82 MPa strong axis / ≈ 103 MPa weak axis (lateral pulls); δ ≤ 7 mm ✔.
+- **Descending strand runs in the 40 mm gap** between upright and column (open, outward-facing nothing to pinch: both sides are steel).
+- Carriage = C-sleeve around the column (front, outer, rear faces + inner lips), UHMW pads, 16 mm pop-pin through the column's
+  front/back holes, **arm reaching into the gap** to carry the guide sheave; **exit swivel forward of the column front face**.
+- Rising strand (spool → head) enclosed by a **tapered sheet-metal duct** (160 mm wide at the spool → 40 mm at the head) because the
+  rope wanders ±78 mm across the grooved spool.
+- Head: two Ø90 sheaves in the gap plane; front sheave on a pivot arm whose reaction passes through the **rope load cell
+  (300 kg S-type, measures √2·T × lever)** with a mechanical overload stop at 150 % of range (F16 resolved).
+- Spool groove pitch 6 → **6.5 mm** (land ≥ 1.2 mm); 24 wraps → 156 mm; fleet half-angle atan(78/1900) = **2.35°** ✔.
+- Rope anchor: through-hole in spool hub with stopper knot + 2 × M6 clamp plate, ≥ 5 dead wraps.
+
+### 10.3 Release / fault logic (N6, REL-03…08)
+- **Release detection (AND, model-based):** F_rope < max(0.3·F_cmd, 30 N) **AND** reel-in acceleration > 0.6·F_cmd / m_eq,
+  both for ≥ 2 ms. Acceleration from the **drive's encoder output (10 000 ppr motor → 50 000 counts/spool rev, 5 µm rope)**, 2nd-order
+  filtered — not the AS5047P (kept for redundancy/belt-free position cross-check).
+- Plausibility check includes the inertia term: |F_cell − (F_cmd − m_eq·a)| < 10 % + 30 N for > 50 ms.
+- **Ramp rules:** user-mode force increases ≤ 3 kN/s; **any decrease to a safe level is unlimited (step)** → SR-16 achievable
+  (≈ 3.9 ms budget incl. drive analog filter, calc REL-08).
+- Linked-bar mode: **ΔF trigger** |F_A − F_B| > 25 % for > 100 ms → joint stop (SR-21).
+
+### 10.4 Platform (N7, P-01…05)
+- One **continuous instrumented top deck covering rack interior + apron** (1118 × 1700 mm) on **6 × 200 kg bar-type load cells**,
+  each with a 1.5 mm rubber hard-stop pad that bottoms out at 150 % of cell rating.
+- Plausibility: sum within ±5 kg of last tare when empty; per-cell share bounds; occupied state requires ≥ 30 kg AND ≥ 2 cells
+  loaded; any cell fault ⇒ treat as **unoccupied** (force cap active).
+- Stack 18 + 12 (cells in pockets) + 18 + 15 = 63 mm → deck is **12 mm proud** of the 50.8 mm rails; chamfered rubber edge.
+- **SR-17 cap = 200 N/station** (unoccupied). SF 1.62 (calc S4.7-04); floor anchors (4 × M10) part of the kit, required on
+  timber floors and recommended everywhere.
+
+### 10.5 Electrical (N8, M-01/02, BR-05)
+- Mains: **Type F 30 mA RCBO, 16 A C-curve** (drives have Y-cap leakage ≤ 3.5 mA each); 230 V/10 A circuit minimum, 16 A preferred.
+- **Power governor on measured input current** (CT on mains → MCU): ≤ 2.2 kW 60-s average, ≤ 2.4 kW 1-s peak; when both stations run
+  1200 N eccentric simultaneously the governor caps eccentric speed (≈ 0.35 m/s at 2.3 kW, calc M-02).
+- Braking resistors (2 × 50 Ω 500 W aluminium-housed) mounted on the **outside of the electronics enclosure rear wall** under a
+  perforated guard, ≥ 300 mm from any rope; NTC on each, MCU limits regen-heavy modes above 150 °C case.
+- Block diagram correction: drive logic is powered by the drive's own mains input (not 24 V); the 24 V SMPS feeds MCU, sensors,
+  safety relay and contactor coil only.
+- E-stop is **stop category 0** (STO / mains cut + dynamic brake). DB: drive-internal where present, otherwise an external
+  break-before-make phase-short contactor with 3 × 10 Ω resistors dropped 20 ms after SON-off (drag ≤ 250 N at 0.5 m/s).
+
+### 10.6 Footprint, cost (N9, N10, S1-02)
+- Pods are now long in X (spool + coupling + gearbox + motor ≈ 560 mm) and shallow in Y (≈ 230 mm), sitting behind the rear
+  upright/column on each side; electronics enclosure between them. **Footprint ≈ 1.45 W × 1.95 D m** → SR-02 revised to ≤ 1.50 × 2.05 m.
+- Cost re-baselined: **target ≤ USD 4,000 incl. 10 % contingency** (SR-20). BOM in `bom/` is authoritative.
+
+### 10.7 Requirement edits
+SR-02 ≤ 1.50 W × 2.05 D · SR-09 continuous ≥ 590 N · SR-10 overspeed chain per §10.1 · SR-11 force-*increase* ramp ≤ 3 kN/s, decreases unlimited,
+torque-loop bandwidth ≥ 50 Hz · SR-13 ≤ 2.2 kW 60-s / 2.4 kW 1-s, governed on measured current · SR-17 200 N/station · SR-20 ≤ USD 4,000 ·
+**SR-23** reflected mass at rope ≤ 6 kg · **SR-24** rope never within 300 mm of braking resistors · J-cup/strap/carriage ranges are
+"nearest hole" at 50.8 mm pitch (S1-08).
